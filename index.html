@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقييم تجربتك | هميم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-light: #1b6b80;
+      --accent: #e09f3e;
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --star-inactive: #cbd5e1;
+      --star-active: #f59e0b;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef4f6 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -15px rgba(15, 76, 92, 0.12);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 32px 24px 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .form-body {
+      padding: 24px;
+    }
+
+    .rating-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .rating-card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .rating-card.error {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .rating-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .rating-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      transition: transform 0.15s ease;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.18);
+    }
+
+    .star-btn svg {
+      width: 34px;
+      height: 34px;
+      fill: var(--star-inactive);
+      transition: fill 0.15s ease;
+    }
+
+    .star-btn.active svg,
+    .star-btn.hovered svg {
+      fill: var(--star-active);
+    }
+
+    .rating-label {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    .notes-group {
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    .notes-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .notes-group textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 88px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #f8fafc;
+    }
+
+    .notes-group textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      box-shadow: 0 10px 20px -8px rgba(15, 76, 92, 0.45);
+    }
+
+    .submit-btn:hover {
+      opacity: 0.95;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 12px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .success-screen {
+      display: none;
+      padding: 48px 28px;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      background: #ecfdf5;
+      color: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .success-icon svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .success-screen h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .success-screen p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-top: 1px solid #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="brand-badge">هميم للعناية بالسيارات</div>
+      <h1>رأيك يهمنا ويسعدنا</h1>
+      <p>دقيقة واحدة من وقتك تساعدنا نقدم لك دائماً تجربة تليق بك</p>
+    </div>
+
+    <div class="form-body" id="surveyForm">
+      <!-- 1. تقييم الموظف -->
+      <div class="rating-card" id="card-agent">
+        <div class="rating-title">1. تقييم الموظف</div>
+        <div class="rating-sub">سرعة الاستجابة ولباقة التعامل معك</div>
+        <div class="stars" data-metric="agentRating"></div>
+        <div class="rating-label" id="label-agentRating"></div>
+      </div>
+
+      <!-- 2. تقييم خدمة العملاء -->
+      <div class="rating-card" id="card-support">
+        <div class="rating-title">2. تقييم خدمة العملاء</div>
+        <div class="rating-sub">وضوح المعلومات وسهولة التواصل والمتابعة</div>
+        <div class="stars" data-metric="supportRating"></div>
+        <div class="rating-label" id="label-supportRating"></div>
+      </div>
+
+      <!-- 3. تقييم الخدمة -->
+      <div class="rating-card" id="card-service">
+        <div class="rating-title">3. تقييم الخدمة</div>
+        <div class="rating-sub">جودة الغسيل والالتزام بالموعد المحدد</div>
+        <div class="stars" data-metric="serviceRating"></div>
+        <div class="rating-label" id="label-serviceRating"></div>
+      </div>
+
+      <!-- ملاحظات إضافية -->
+      <div class="notes-group">
+        <label for="notes">ملاحظات أو اقتراحات إضافية (اختياري)</label>
+        <textarea id="notes" placeholder="اكتب لنا أي ملاحظة تحب نعرفها..."></textarea>
+      </div>
+
+      <div class="error-msg" id="errorMsg">فضلاً قيّم جميع البنود الثلاثة قبل الإرسال</div>
+
+      <button type="button" class="submit-btn" id="submitBtn" onclick="submitSurvey()">إرسال التقييم</button>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2>شكراً لك من القلب!</h2>
+      <p>تم استلام تقييمك بنجاح. نعتز بثقتك في هميم ونتشرف بخدمتك دائماً.</p>
+    </div>
+
+    <div class="footer">
+      هميم &copy; 2026 — جميع الحقوق محفوظة
+    </div>
+  </div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyY-n0Sx2eRRizHdDdj9ebijqa2Ek4riEnDem-wRd6_7sD8qHYJRnV0lpWVCWR-Izu8dQ/exec";
+
+    const ratingTexts = {
+      1: "غير راضٍ أبداً",
+      2: "غير راضٍ",
+      3: "مقبول",
+      4: "جيد جداً",
+      5: "ممتاز"
+    };
+
+    const scores = {
+      agentRating: 0,
+      supportRating: 0,
+      serviceRating: 0
+    };
+
+    const starSVG = `<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+
+    // Initialize stars
+    document.querySelectorAll('.stars').forEach(container => {
+      const metric = container.dataset.metric;
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'star-btn';
+        btn.innerHTML = starSVG;
+        btn.dataset.value = i;
+
+        btn.addEventListener('mouseenter', () => highlightStars(container, i, true));
+        btn.addEventListener('mouseleave', () => highlightStars(container, scores[metric], false));
+        btn.addEventListener('click', () => {
+          scores[metric] = i;
+          highlightStars(container, i, false);
+          document.getElementById('label-' + metric).textContent = ratingTexts[i];
+          container.closest('.rating-card').classList.remove('error');
+        });
+
+        container.appendChild(btn);
+      }
+    });
+
+    function highlightStars(container, count, isHover) {
+      const buttons = container.querySelectorAll('.star-btn');
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove('active', 'hovered');
+        if (idx < count) {
+          btn.classList.add(isHover ? 'hovered' : 'active');
+        }
+      });
+    }
+
+    // Silently extract agent & ticket parameters from URL
+    function getUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const rawAgent = params.get('agent') || params.get('agent_code') || params.get('staff') || 'غير محدد';
+      const ticket = params.get('ticket') || params.get('conversation_id') || params.get('id') || '-';
+      return {
+        agent: decodeURIComponent(rawAgent).trim(),
+        ticket: decodeURIComponent(ticket).trim()
+      };
+    }
+
+    async function submitSurvey() {
+      const errorMsg = document.getElementById('errorMsg');
+      let valid = true;
+
+      if (!scores.agentRating) {
+        document.getElementById('card-agent').classList.add('error');
+        valid = false;
+      }
+      if (!scores.supportRating) {
+        document.getElementById('card-support').classList.add('error');
+        valid = false;
+      }
+      if (!scores.serviceRating) {
+        document.getElementById('card-service').classList.add('error');
+        valid = false;
+      }
+
+      if (!valid) {
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري الإرسال...';
+
+      const { agent, ticket } = getUrlParams();
+      const now = new Date();
+      const timestamp = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0') + ' ' +
+        String(now.getHours()).padStart(2, '0') + ':' +
+        String(now.getMinutes()).padStart(2, '0');
+
+      const payload = {
+        timestamp: timestamp,
+        agent: agent,
+        ticket: ticket,
+        agentRating: scores.agentRating,
+        supportRating: scores.supportRating,
+        serviceRating: scores.serviceRating,
+        notes: document.getElementById('notes').value.trim()
+      };
+
+      try {
+        await fetch(WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        document.getElementById('surveyForm').style.display = 'none';
+        document.getElementById('successScreen').style.display = 'block';
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'إرسال التقييم';
+        errorMsg.textContent = 'حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى';
+        errorMsg.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
