@@ -380,14 +380,14 @@
       });
     }
 
-    // Silently extract agent & ticket parameters from URL
+    // Silently extract agent & phone parameters from URL
     function getUrlParams() {
       const params = new URLSearchParams(window.location.search);
       const rawAgent = params.get('agent') || params.get('agent_code') || params.get('staff') || 'غير محدد';
-      const ticket = params.get('ticket') || params.get('conversation_id') || params.get('id') || '-';
+      const phone = params.get('phone') || params.get('contact_phone') || params.get('ticket') || '-';
       return {
         agent: decodeURIComponent(rawAgent).trim(),
-        ticket: decodeURIComponent(ticket).trim()
+        ticket: decodeURIComponent(phone).trim()
       };
     }
 
